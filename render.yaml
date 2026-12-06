@@ -1,0 +1,31 @@
+# Déploiement Render en un clic (Blueprint) : API FastAPI + base PostgreSQL.
+# Render > New > Blueprint > choisir ce dépôt. Renseigner DEMO_PASSWORD quand Render le demande.
+services:
+  - type: web
+    name: enspy-finance-api
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    # Crée les tables, les comptes de démonstration et les réponses synthétiques si besoin, puis démarre l'API.
+    startCommand: python -m scripts.seed_demo && uvicorn backend.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.7
+      - key: PAYMENT_ENV
+        value: simulation
+      - key: DATABASE_URL
+        fromDatabase:
+          name: enspy-finance-db
+          property: connectionString
+      - key: JWT_SECRET
+        generateValue: true
+      - key: SIM_WEBHOOK_SECRET
+        generateValue: true
+      - key: DEMO_PASSWORD
+        sync: false
+databases:
+  - name: enspy-finance-db
+    plan: free
+    databaseName: enspy_simulation
+    user: enspy
