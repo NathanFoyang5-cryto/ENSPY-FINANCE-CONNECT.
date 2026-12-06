@@ -1,3 +1,13 @@
+---
+title: ENSPY Finance Connect
+emoji: 💳
+colorFrom: blue
+colorTo: green
+sdk: docker
+app_port: 8501
+pinned: false
+---
+
 # ENSPY FINANCE CONNECT
 
 > « Simplifier les paiements, digitaliser les démarches, améliorer votre expérience. »
